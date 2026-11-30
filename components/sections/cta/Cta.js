@@ -1,5 +1,6 @@
 import { Animate } from "@/components/ui/Animate";
 import { Button } from "@/components/ui/Button";
+import { orderUrl } from "@/constants/constant";
 
 export default function Cta() {
   return (
@@ -17,7 +18,7 @@ export default function Cta() {
         </Animate>
         <Animate delay={200} className="text-center">
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button href="https://wa.link/4u5haz">
+            <Button href={orderUrl}>
               Pesan Sekarang
             </Button>
           </div>

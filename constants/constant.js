@@ -1,18 +1,22 @@
 import { Mail } from "lucide-react";
 import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { buildWhatsAppUrl } from "../lib/whatsapp.js";
+
+export const orderUrl = "/pesan";
+export const generalWhatsAppUrl = buildWhatsAppUrl();
 
 export const menus = [
-  { href: "#home", label: "Beranda" },
-  { href: "#about", label: "Tentang Kami" },
-  { href: "#services", label: "Layanan" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#contact", label: "Kontak" },
+  { href: "/#home", label: "Beranda" },
+  { href: "/#about", label: "Tentang Kami" },
+  { href: "/#services", label: "Layanan" },
+  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#contact", label: "Kontak" },
 ];
 
 export const contacts = [
   { 
     icon: <FaWhatsapp size={16} />,
-    href: "https://wa.link/4u5haz", 
+    href: generalWhatsAppUrl,
     label: "0877-6337-3270",
   },
   { 

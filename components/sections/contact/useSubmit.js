@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getContactErrorMessage } from "./errors";
 
 export function useSubmit() {
   const [loading, setLoading] = useState(false);
@@ -42,9 +43,7 @@ export function useSubmit() {
             "Terlalu banyak percobaan. Tunggu beberapa menit sebelum mencoba lagi."
           );
         }
-        throw new Error(
-          result.error || "Pesan gagal dikirim. Silakan coba lagi nanti."
-        );
+        throw new Error(getContactErrorMessage(result));
       }
 
       if (result.ok !== true) {

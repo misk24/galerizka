@@ -1,6 +1,5 @@
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,24 +19,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Galeriz.ka | Jasa Jahit Busana di Lombok",
+    default: "Galeriz.ka | Jasa Jahit Busana & Permak di Korleko, Lombok Timur",
     template: "%s | Galeriz.ka",
   },
   description:
-    "Galeriz.ka menerima pesanan jahit busana sesuai ukuran dan model, serta layanan penyesuaian pakaian di Lombok.",
+    "Jasa jahit busana custom (gamis, tunik, kemeja, batik) dan permak baju di Korleko, Lombok Timur. Jahit sesuai ukuran dengan konsultasi desain ramah.",
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "Galeriz.ka",
-    title: "Galeriz.ka | Jasa Jahit Busana di Lombok",
+    title: "Galeriz.ka | Jasa Jahit Busana & Permak di Korleko, Lombok Timur",
     description:
-      "Pesanan jahit busana sesuai ukuran dan model, serta layanan penyesuaian pakaian di Lombok.",
+      "Jasa jahit busana custom (gamis, tunik, kemeja, batik) dan permak baju di Korleko, Lombok Timur. Jahit sesuai ukuran dengan konsultasi desain ramah.",
   },
   twitter: {
     card: "summary",
-    title: "Galeriz.ka | Jasa Jahit Busana di Lombok",
+    title: "Galeriz.ka | Jasa Jahit Busana & Permak di Korleko, Lombok Timur",
     description:
-      "Pesanan jahit busana sesuai ukuran dan model, serta layanan penyesuaian pakaian di Lombok.",
+      "Jasa jahit busana custom (gamis, tunik, kemeja, batik) dan permak baju di Korleko, Lombok Timur. Jahit sesuai ukuran dengan konsultasi desain ramah.",
   },
 };
 
@@ -45,7 +44,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id">
       <body className={`${cormorant.variable} ${inter.variable} antialiased`}>
-        <Toaster position="top-center" reverseOrder={false} />
         {children}
       </body>
     </html>

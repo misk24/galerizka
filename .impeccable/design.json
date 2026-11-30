@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T07:01:49Z",
+  "title": "Design System: Galeriz.ka",
+  "extensions": {
+    "colorMeta": {
+      "dusty-rose": {
+        "role": "primary",
+        "displayName": "Dusty Rose",
+        "canonical": "#c57c8a",
+        "tonalRamp": [
+          "#262626",
+          "#502f36",
+          "#7c3744",
+          "#9f4657",
+          "#b96071",
+          "#c88391",
+          "#d9bfc4",
+          "#f2f2f2"
+        ]
+      },
+      "deep-mulberry": {
+        "role": "secondary",
+        "displayName": "Deep Mulberry",
+        "canonical": "#732c3f",
+        "tonalRamp": [
+          "#262626",
+          "#532d37",
+          "#813147",
+          "#a6405b",
+          "#bf5974",
+          "#ce7e93",
+          "#dbbdc5",
+          "#f2f2f2"
+        ]
+      },
+      "soft-blush": {
+        "role": "neutral",
+        "displayName": "Soft Blush",
+        "canonical": "#f7e8ec",
+        "tonalRamp": [
+          "#262626",
+          "#542b36",
+          "#842e45",
+          "#aa3b59",
+          "#c45572",
+          "#d17b92",
+          "#dcbcc4",
+          "#f2f2f2"
+        ]
+      },
+      "black-cherry": {
+        "role": "neutral",
+        "displayName": "Black Cherry",
+        "canonical": "#1a0b12",
+        "tonalRamp": [
+          "#262626",
+          "#512f3f",
+          "#7d3557",
+          "#a14470",
+          "#bb5e89",
+          "#ca82a3",
+          "#dabecb",
+          "#f2f2f2"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#a6a6a6",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cormorant Garamond",
+        "purpose": "Hero and section headings."
+      },
+      "body": {
+        "displayName": "Inter",
+        "purpose": "Body copy, navigation, labels, and form text."
+      },
+      "label": {
+        "displayName": "Inter",
+        "purpose": "Section eyebrows and compact interface labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Service and contact cards at rest."
+      },
+      {
+        "name": "card-hover-header",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Hovered cards and sticky header."
+      },
+      {
+        "name": "modal",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Portfolio detail overlay."
+      }
+    ],
+    "motion": [
+      {
+        "name": "standard-transition",
+        "value": "200ms to 300ms",
+        "purpose": "Color and shadow state changes."
+      },
+      {
+        "name": "fade",
+        "value": "800ms ease-out",
+        "purpose": "Entry animations for page content."
+      },
+      {
+        "name": "modal-in",
+        "value": "200ms ease-out",
+        "purpose": "Portfolio detail modal entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action with a pill shape and rose fill.",
+      "html": "<button class=\"ds-btn-primary\">Pesan Sekarang</button>",
+      "css": ".ds-btn-primary { background: #c57c8a; color: #fff; padding: 12px 24px; border: 0; border-radius: 9999px; font: 500 1rem Inter, Arial, sans-serif; transition: background-color 300ms; } .ds-btn-primary:hover { background: #732c3f; } .ds-btn-primary:focus-visible { outline: 3px solid #c57c8a; outline-offset: 3px; } .ds-btn-primary:disabled { opacity: .5; pointer-events: none; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action with a rose outline.",
+      "html": "<button class=\"ds-btn-outline\">Lihat Portfolio</button>",
+      "css": ".ds-btn-outline { background: transparent; color: #c57c8a; padding: 12px 24px; border: 2px solid #c57c8a; border-radius: 9999px; font: 500 1rem Inter, Arial, sans-serif; transition: color 300ms, border-color 300ms; } .ds-btn-outline:hover { color: #732c3f; border-color: #732c3f; } .ds-btn-outline:focus-visible { outline: 3px solid #c57c8a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Lightly elevated service surface with a soft blush border.",
+      "html": "<article class=\"ds-service-card\"><div class=\"ds-icon-tile\" aria-hidden=\"true\">✂</div><h3>Custom Tailoring</h3><p>Pembuatan pakaian berdasarkan ukuran dan model.</p></article>",
+      "css": ".ds-service-card { background: #fff; border: 1px solid #f7e8ec; border-radius: 16px; padding: 32px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: box-shadow 300ms; font-family: Inter, Arial, sans-serif; color: #1a0b12; } .ds-service-card:hover { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); } .ds-service-card h3 { margin: 0 0 12px; color: #732c3f; font: 700 1.5rem/1.2 \"Cormorant Garamond\", Georgia, serif; } .ds-service-card p { margin: 0; line-height: 1.6; } .ds-icon-tile { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 24px; border-radius: 16px; background: #f7e8ec; color: #732c3f; font-size: 24px; }"
+    },
+    {
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square-cornered field with a pale border and clear focus ring.",
+      "html": "<label class=\"ds-field\"><span>Email Anda</span><input type=\"email\" placeholder=\"Email Anda\" /></label>",
+      "css": ".ds-field { display: grid; gap: 4px; color: #1a0b12; font: 500 0.875rem Inter, Arial, sans-serif; } .ds-field input { width: 100%; padding: 12px 16px; border: 1px solid #f7e8ec; border-radius: 0; background: #fff; color: #1a0b12; font: 400 1rem Inter, Arial, sans-serif; transition: box-shadow 200ms; } .ds-field input:focus-visible { outline: 0; box-shadow: 0 0 0 1px #732c3f; }"
+    },
+    {
+      "name": "Portfolio Badge",
+      "kind": "chip",
+      "refersTo": "badge-primary",
+      "description": "Compact pill label for portfolio categories.",
+      "html": "<span class=\"ds-badge\">Batik</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 9999px; background: #c57c8a; color: #fff; font: 500 0.75rem Inter, Arial, sans-serif; }"
+    },
+    {
+      "name": "Portfolio Modal Surface",
+      "kind": "custom",
+      "description": "Rounded image-led overlay surface with strong depth.",
+      "html": "<section class=\"ds-modal\"><button class=\"ds-modal-close\" aria-label=\"Tutup modal\">×</button><h2>Gamis Batik</h2><p>Detail portfolio</p></section>",
+      "css": ".ds-modal { position: relative; max-width: 56rem; padding: 24px; border-radius: 16px; background: #fff; color: #1a0b12; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); font-family: Inter, Arial, sans-serif; } .ds-modal h2 { color: #732c3f; font: 700 2rem/1.2 \"Cormorant Garamond\", Georgia, serif; } .ds-modal-close { position: absolute; top: 16px; right: 16px; border: 0; background: transparent; color: #732c3f; font-size: 24px; } .ds-modal-close:hover { color: #c57c8a; } .ds-modal-close:focus-visible { outline: 3px solid #c57c8a; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rose-Toned Fitting Room",
+    "overview": "Galeriz.ka’s interface pairs a warm rose palette with the clarity of a contemporary tailoring studio. Cormorant Garamond gives headings a soft, expressive contrast; Inter keeps service details, forms, and navigation easy to scan. The overall mood is personal and welcoming, with the supplied garment photography carrying the craft story.\\n\\nThe system uses generous section spacing, rounded cards, pill-shaped actions, and gentle shadows to make browsing and contacting the studio feel approachable. Deep mulberry and black cherry anchor the lighter rose tones in headings, navigation, and the footer. No visual anti-reference has been confirmed.",
+    "keyCharacteristics": [
+      "Warm rose and berry colors grounded by deep plum and white.",
+      "Expressive serif headings paired with practical sans-serif text.",
+      "Rounded, lightly elevated cards and clear pill-shaped actions.",
+      "Garment photography is the main visual evidence."
+    ],
+    "rules": [
+      {
+        "name": "The Rose Accent Rule",
+        "body": "Use dusty rose for clear actions and small emphasis; reserve deep tones for readable contrast and anchoring surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Keep Cormorant Garamond for headings and Inter for functional and reading text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Lift Rule",
+        "body": "Keep cards gently elevated; use the stronger shadow only for hover, the fixed header, and overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Cormorant Garamond headings distinct from Inter reading and interface text.",
+      "Do use dusty rose for primary actions and restrained accents, with deep mulberry for contrast.",
+      "Do keep cards softly elevated and reserve the strongest depth for overlays.",
+      "Do preserve visible keyboard focus and reduced-motion support."
+    ],
+    "donts": [
+      "Don't replace the rose, mulberry, blush, and black-cherry palette with unrelated accent colors.",
+      "Don't give form fields the rounded pill shape used by buttons and badges.",
+      "Don't invent customers, endorsements, or tailoring claims when extending portfolio content."
+    ]
+  }
+}

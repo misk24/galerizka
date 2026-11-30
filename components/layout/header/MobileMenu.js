@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { contacts, menus } from "@/constants/constant";
+import { contacts, menus, orderUrl } from "@/constants/constant";
 import { useOnClickOutside } from "@/hooks/useOnClickOutside";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import Link from "next/link";
@@ -40,7 +40,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
           
           {/* CTA Button */}
           <div className="mt-4 px-4">
-            <Button href="https://wa.link/4u5haz" className="w-full" onClick={() => setIsOpen(false)}>
+          <Button href={orderUrl} className="w-full" onClick={() => setIsOpen(false)}>
               Pesan Sekarang
             </Button>
           </div>

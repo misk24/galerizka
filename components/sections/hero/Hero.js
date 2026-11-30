@@ -2,13 +2,14 @@
 
 import { Animate } from "@/components/ui/Animate";
 import { Button } from "@/components/ui/Button";
+import { orderUrl } from "@/constants/constant";
 import Image from "next/image";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center h-[calc(100vh-4rem)] md:h-[600px] lg:h-[calc(100vh-4rem)]"
+      className="relative flex items-center h-[calc(100vh-4rem)] md:h-150 lg:h-[calc(100vh-4rem)]"
     >
       <Animate
         animation="fadeIn"
@@ -17,7 +18,7 @@ export default function Hero() {
       >
         <Image
           src="/images/hero/hero.png"
-          alt=""
+          alt="Busana jahitan Galeriz.ka, gamis dan batik buatan penjahit di Lombok Timur"
           fill
           priority
           sizes="100vw"
@@ -44,7 +45,7 @@ export default function Hero() {
             </Animate>
             <Animate delay={600}>
               <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
-                <Button href="https://wa.link/4u5haz" target="_blank" rel="noopener noreferrer" variant="primary">
+                <Button href={orderUrl} variant="primary">
                   Pesan Sekarang
                 </Button>
                 <Button href="#portfolio" variant="outline">

@@ -85,6 +85,40 @@ test("rate limiter blocks requests above the configured threshold", async () => 
   }
 });
 
+test("rate limiter uses custom prefix when provided", async () => {
+  const previousUrl = process.env.KV_REST_API_URL;
+  const previousToken = process.env.KV_REST_API_TOKEN;
+  const previousFetch = globalThis.fetch;
+  process.env.KV_REST_API_URL = "https://redis.example.test";
+  process.env.KV_REST_API_TOKEN = "test-token";
+  let requestBody;
+
+  globalThis.fetch = async (_url, options) => {
+    requestBody = JSON.parse(options.body);
+    return new Response(JSON.stringify({ result: [1, 600] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+
+  try {
+    const result = await checkRateLimit(
+      new Request("https://example.test", {
+        headers: { "x-real-ip": "203.0.113.10" },
+      }),
+      { prefix: "order" }
+    );
+    assert.equal(result.allowed, true);
+    assert.match(requestBody[3], /^order:rate-limit:[a-f0-9]{64}$/);
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousUrl === undefined) delete process.env.KV_REST_API_URL;
+    else process.env.KV_REST_API_URL = previousUrl;
+    if (previousToken === undefined) delete process.env.KV_REST_API_TOKEN;
+    else process.env.KV_REST_API_TOKEN = previousToken;
+  }
+});
+
 test("rate limiter allows requests within the threshold", async () => {
   const previousUrl = process.env.KV_REST_API_URL;
   const previousToken = process.env.KV_REST_API_TOKEN;

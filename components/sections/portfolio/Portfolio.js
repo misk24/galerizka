@@ -57,7 +57,7 @@ export default function Portfolio() {
                   >
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={`${item.title}, ${[...item.category].sort().join(", ")}, jahitan Galeriz.ka`}
                       fill
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -120,14 +120,14 @@ export default function Portfolio() {
                     tabIndex={0}
                     className="w-full h-full overflow-x-auto snap-x snap-mandatory scrollbar-hide"
                   >
-                    <div className="flex h-full min-h-[500px] md:min-h-full">
+                    <div className="flex h-full min-h-125 md:min-h-full">
                       <div className="flex space-x-4 p-4">
                       {modalContent.modal.map((img, index) => (
-                        <div key={index} className="shrink-0 w-[300px] h-full">
+                        <div key={index} className="shrink-0 w-75 h-full">
                           <div className="relative w-full h-full">
                             <Image
                               src={img}
-                              alt={`${modalContent.title} - ${index + 1}`}
+                              alt={`${modalContent.title} - foto ${index + 1}, jahitan Galeriz.ka`}
                               fill
                               className="object-cover rounded-2xl"
                               sizes="(max-width: 768px) 300px, 400px"

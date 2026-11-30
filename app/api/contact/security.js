@@ -11,7 +11,7 @@ export function escapeHtml(value) {
   })[character]);
 }
 
-async function getRateLimitKey(req) {
+async function getRateLimitKey(req, prefix = "contact") {
   // Trust only Vercel's platform-provided client IP header.
   // x-forwarded-for may contain values supplied by the requester.
   const ip = req.headers.get("x-real-ip");
@@ -28,10 +28,10 @@ async function getRateLimitKey(req) {
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 
-  return `contact:rate-limit:${hash}`;
+  return `${prefix}:rate-limit:${hash}`;
 }
 
-export async function checkRateLimit(req) {
+export async function checkRateLimit(req, { prefix = "contact" } = {}) {
   const redisUrl = process.env.KV_REST_API_URL;
   const redisToken = process.env.KV_REST_API_TOKEN;
 
@@ -39,7 +39,7 @@ export async function checkRateLimit(req) {
     throw new Error("Redis rate limiting is not configured.");
   }
 
-  const key = await getRateLimitKey(req);
+  const key = await getRateLimitKey(req, prefix);
   const script = [
     "local count = redis.call('INCR', KEYS[1])",
     "if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end",

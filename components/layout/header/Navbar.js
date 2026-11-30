@@ -2,7 +2,7 @@
 
 import { Animate } from "@/components/ui/Animate";
 import { Button } from "@/components/ui/Button";
-import { menus } from "@/constants/constant";
+import { menus, orderUrl } from "@/constants/constant";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,7 +64,7 @@ export default function Navbar() {
           {/* CTA Button */}
           <div className="hidden lg:flex items-center ml-6">
             <Button
-              href="https://wa.link/4u5haz"
+              href={orderUrl}
               size="sm"
               variant="primary"
             >
