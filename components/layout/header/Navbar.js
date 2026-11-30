@@ -1,6 +1,5 @@
 "use client";
 
-import { Animate } from "@/components/ui/Animate";
 import { Button } from "@/components/ui/Button";
 import { menus, orderUrl } from "@/constants/constant";
 import { Menu, X } from "lucide-react";
@@ -23,17 +22,13 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-black-cherry shadow-md h-20"
+      className="sticky top-0 z-50 bg-white border-b border-blush-soft h-20"
       onKeyDown={handleKeyDown}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-        <Animate
-          animation="fadeIn"
-          delay={200}
-          className="flex justify-between items-center h-20"
-        >
+        <div className="flex justify-between items-center h-full">
           {/* Logo */}
-          <div className="shrink-0">
+          <div className="shrink-0 self-stretch flex items-center bg-black-cherry px-3">
             <Link href="/" className="flex items-center">
               <Image
                 src="/images/logo/logo.png"
@@ -52,10 +47,10 @@ export default function Navbar() {
               <div key={href} className="relative group">
                 <Link
                   href={href}
-                  className="group relative px-3 py-2 font-heading font-medium text-blush-soft"
+                  className="group relative px-3 py-2 font-heading text-lg font-semibold text-black-cherry hover:text-mulberry-deep"
                 >
                   {label}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-dusty-rose transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-mulberry-deep transition-all duration-300 group-hover:w-full" />
                 </Link>
               </div>
             ))}
@@ -77,7 +72,7 @@ export default function Navbar() {
             <button
               ref={menuButtonRef}
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 text-blush-soft focus:outline-none"
+              className="inline-flex items-center justify-center h-12 w-12 text-mulberry-deep"
               type="button"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -90,7 +85,7 @@ export default function Navbar() {
               )}
             </button>
           </div>
-        </Animate>
+        </div>
       </div>
 
       {/* Mobile menu */}

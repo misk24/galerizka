@@ -1,59 +1,70 @@
-"use client";
-
-import { Animate } from "@/components/ui/Animate";
 import { Button } from "@/components/ui/Button";
 import { orderUrl } from "@/constants/constant";
 import Image from "next/image";
 
+function Garment({ name, ...image }) {
+  return (
+    <figure className="w-3/5 shrink-0 snap-start sm:w-auto">
+      <div className="relative aspect-3/5 overflow-hidden rounded-2xl bg-blush-soft">
+        <Image
+          {...image}
+          fill
+          sizes="(max-width: 639px) 60vw, (max-width: 1023px) 33vw, 230px"
+          className="object-cover"
+        />
+      </div>
+      <figcaption className="mt-2 text-sm text-black-cherry">{name}</figcaption>
+    </figure>
+  );
+}
+
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative flex items-center h-[calc(100vh-4rem)] md:h-150 lg:h-[calc(100vh-4rem)]"
-    >
-      <Animate
-        animation="fadeIn"
-        delay={200}
-        className="absolute inset-0"
-      >
-        <Image
-          src="/images/hero/hero.png"
-          alt="Busana jahitan Galeriz.ka, gamis dan batik buatan penjahit di Lombok Timur"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </Animate>
-      <Animate
-        animation="fadeIn"
-        delay={200}
-        className="absolute inset-0 bg-linear-to-r from-blush-soft to-dusty-rose/30"
-      />
-      <div className="w-full max-w-4xl lg:max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="w-full lg:w-1/2 text-center lg:text-left">
-            <Animate delay={200}>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl mb-6">
-                Buat Baju Impian Anda Menjadi Kenyataan
-              </h1>
-            </Animate>
-            <Animate delay={400}>
-              <p className="text-lg">
-                Pesan jahitan sesuai ukuran dan model yang Anda inginkan. Diskusikan desain, pilihan bahan, dan kebutuhan pengerjaan bersama kami.
-              </p>
-            </Animate>
-            <Animate delay={600}>
-              <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
-                <Button href={orderUrl} variant="primary">
-                  Pesan Sekarang
-                </Button>
-                <Button href="#portfolio" variant="outline">
-                  Lihat Portfolio
-                </Button>
-              </div>
-            </Animate>
+    <section id="home" className="scroll-mt-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[5fr_7fr] lg:gap-12 lg:px-8">
+        <div className="min-w-0">
+          <h1 className="text-4xl text-balance sm:text-5xl xl:text-6xl">
+            Jahit baju sesuai ukuran Anda di Lombok Timur
+          </h1>
+          <p className="mt-4 max-w-md">
+            Pilih model dan bahan, lalu beri tahu kapan bajunya dibutuhkan. Ukuran bisa diisi di formulir atau ditanyakan dulu lewat WhatsApp.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Button href={orderUrl} className="min-h-12">
+              Pesan Sekarang
+            </Button>
+            <a
+              href="#portfolio"
+              className="inline-flex min-h-12 items-center font-medium text-mulberry-deep underline underline-offset-4 hover:text-black-cherry"
+            >
+              Lihat portfolio
+            </a>
           </div>
+        </div>
+
+        {/* Below sm this is a swipeable strip, so it must be focusable for keyboard scrolling. */}
+        <div
+          role="region"
+          aria-label="Contoh hasil jahitan"
+          tabIndex={0}
+          className="flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto p-1 sm:grid sm:grid-cols-3 sm:overflow-visible"
+        >
+          <Garment
+            name="Batik Jumputan Kombinasi"
+            src="/images/portfolio/jumputan_01.jpeg"
+            alt="Busana jahitan Galeriz.ka, gamis dan batik buatan penjahit di Lombok Timur"
+            priority
+          />
+          <Garment
+            name="Tunik Batik"
+            src="/images/portfolio/tunik_04.jpeg"
+            alt="Tunik Batik, jahitan Galeriz.ka"
+          />
+          <Garment
+            name="Batik Sasambo"
+            src="/images/portfolio/sasambo_01.jpeg"
+            alt="Batik Sasambo, jahitan Galeriz.ka"
+          />
         </div>
       </div>
     </section>

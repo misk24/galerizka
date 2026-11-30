@@ -9,6 +9,13 @@ Update after major decisions, completed cards, or bugs future agents need to kno
 - Next step: Uji coba fisik ponsel (Android & iPhone) pada Preview deployment, konfirmasi nomor WhatsApp oleh pemilik, serta verifikasi Google Business Profile (manual, owner).
 - Blocked by: none. Owner confirmations pending (see Open Decisions).
 
+## Redesign
+
+- [2026-12-01] Owner approved stage 1: header + hero. Light header, logo on black-cherry plate, hero shows 3 real garments, primary/outline buttons use mulberry (white on dusty rose is 3.17:1). Palette and fonts unchanged.
+- Stage 1 not verified with `npm run lint`, `npm run build` or a real Next.js render (package install blocked). Run these before merge.
+- Later stages, each needs approval: portfolio; services + about; `/pesan` + contact + footer.
+- `hero.png` is still used by `lib/jsonld.js`.
+
 ## Decisions
 
 - [2026-11-24] Extend existing Next.js 16 site. No rebuild, no new service.

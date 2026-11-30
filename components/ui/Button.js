@@ -5,9 +5,9 @@ import Link from "next/link";
 import { forwardRef } from "react";
 
 const variantStyles = {
-  primary: "px-6 py-3 rounded-full bg-dusty-rose hover:bg-mulberry-deep text-white transition-colors duration-300",
+  primary: "px-6 py-3 rounded-full bg-mulberry-deep hover:bg-black-cherry text-white transition-colors duration-300",
   secondary: "border-2 border-white hover:border-warm-gray text-muted-rose px-8 py-3 font-medium bg-white hover:bg-transparent hover:text-white transition-colors duration-300",
-  outline: "border-2 border-dusty-rose rounded-full text-dusty-rose px-6 py-3 font-medium hover:text-mulberry-deep hover:border-mulberry-deep transition-colors duration-300",
+  outline: "border-2 border-mulberry-deep rounded-full text-mulberry-deep px-6 py-3 font-medium hover:bg-blush-soft transition-colors duration-300",
 };
 
 const sizeStyles = {

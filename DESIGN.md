@@ -40,13 +40,13 @@ spacing:
   section-wide: "128px"
 components:
   button-primary:
-    backgroundColor: "{colors.dusty-rose}"
+    backgroundColor: "{colors.deep-mulberry}"
     textColor: "{colors.white}"
     rounded: "{rounded.pill}"
     padding: "12px 24px"
   button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.dusty-rose}"
+    textColor: "{colors.deep-mulberry}"
     rounded: "{rounded.pill}"
     padding: "12px 24px"
   card:
@@ -130,9 +130,9 @@ Pill-shaped buttons and badges contrast with softly rounded 1rem cards, image ti
 
 ### Buttons
 - **Character:** Soft and welcoming.
-- **Primary:** Dusty rose fill, white text, pill shape, and 0.75rem × 1.5rem padding. The default size uses medium text; the compact header action uses smaller padding.
-- **Hover / Focus:** Primary buttons change to deep mulberry on hover. Outline buttons change their text and border to deep mulberry. Keyboard focus uses a 3px dusty-rose outline with a 3px offset.
-- **Outline:** Transparent background, dusty-rose border and text, pill shape.
+- **Primary:** Deep mulberry fill, white text, pill shape, and 0.75rem × 1.5rem padding. The default size uses medium text; the compact header action uses smaller padding.
+- **Hover / Focus:** Primary buttons change to black cherry on hover. Outline buttons get a soft blush fill. Keyboard focus uses a 3px dusty-rose outline with a 3px offset.
+- **Outline:** Transparent background, deep-mulberry border and text, pill shape.
 
 ### Chips
 - **Style:** Portfolio badges use a pill silhouette with dusty rose fill and white text; alternate styles use pale mulberry text or a thin rose border.
@@ -149,7 +149,7 @@ Pill-shaped buttons and badges contrast with softly rounded 1rem cards, image ti
 - **Error / Disabled:** Feedback text uses red for errors and green for success; disabled buttons lower opacity and stop pointer interaction.
 
 ### Navigation
-- **Style:** Sticky black-cherry header, 5rem tall. Desktop links use pale blush text with dusty-rose underline on hover. The mobile menu opens below the header as a light panel with deep-mulberry links.
+- **Style:** Sticky white header, 5rem tall, logo on a black-cherry plate. Desktop links use black-cherry text with a mulberry underline on hover. The mobile menu opens below the header as a light panel with deep-mulberry links.
 - **Actions:** The compact primary action sits beside desktop links; the mobile menu contains the corresponding action.
 
 ### Portfolio Modal

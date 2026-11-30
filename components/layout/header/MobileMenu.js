@@ -18,10 +18,10 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
       id="mobile-navigation"
       aria-hidden={!isOpen}
       inert={!isOpen}
-      className={`lg:hidden border-b border-dusty-rose transition-all duration-300 ease-in-out overflow-hidden ${
+      className={`lg:hidden border-b border-blush-soft transition-all duration-300 ease-in-out ${
         isOpen
-          ? "max-h-screen opacity-100 bg-white" 
-          : "max-h-0 opacity-0"
+          ? "max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain opacity-100 bg-white"
+          : "max-h-0 overflow-hidden opacity-0"
       }`}
     >
       <div className="p-2">
@@ -47,7 +47,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
         </nav>
         
         {/* Contact Info */}
-        <div className="mt-8 px-4 pt-6 pb-4 border-t border-dusty-rose">
+        <div className="mt-8 px-4 pt-6 pb-4 border-t border-blush-soft">
           <div className="font-heading font-semibold text-xl text-mulberry-deep mb-3">
             Hubungi Kami
           </div>
@@ -56,7 +56,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
               <Link
                 key={contact.href}
                 href={contact.href}
-                className="flex items-center text-mulberry-deep font-medium"
+                className="flex min-h-11 items-center break-all text-mulberry-deep font-medium"
                 onClick={() => setIsOpen(false)}
               >
                 <span className="mr-2">{contact.icon}</span>
